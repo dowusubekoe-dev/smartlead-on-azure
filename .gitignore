@@ -1,0 +1,16 @@
+# Terraform working directory and state: never committed.
+# Added 2026-11-27 after the first push was rejected: the azurerm
+# provider binary under .terraform/ is 222 MB, over GitHub's limit.
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
