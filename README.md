@@ -12,13 +12,14 @@ SmartLead's real data stays local. Azure gets seed and test data only.
 
 ## Where the week stands
 
-- **Day 8 (in progress):** Terraform on Azure with remote state. The
-  azurerm backend is live in Azure Storage (resource group
-  rg-smartlead, eastus2, Standard_LRS, TLS 1.2 minimum), and
-  `terraform init` succeeds against it. A $10/mo budget guard was
-  verified on the subscription before anything was built. Remaining
-  to close the day: the empty `terraform plan`, screenshots, notes,
-  and the drill recording.
+- **Day 8 (complete 2026-11-27, except my drill recording):**
+  Terraform on Azure with remote state. The azurerm backend is live
+  in Azure Storage (resource group rg-smartlead, eastus2,
+  Standard_LRS, TLS 1.2 minimum), `terraform init` succeeds against
+  it, and `terraform plan` is verified empty. A $10/mo budget guard
+  was verified on the subscription before anything was built. The
+  day's notes and the portal capture record are in notes.md and
+  screenshots.md.
 - **Day 9 (planned):** the network in Terraform first: VNet, the
   delegated Container Apps subnet, an endpoints subnet, NSGs, and the
   Private DNS groundwork for PostgreSQL.
