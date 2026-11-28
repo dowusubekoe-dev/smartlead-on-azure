@@ -1,0 +1,65 @@
+graph TD
+    %% External
+    User["👤 User\n(Browser / API Client)"] --> DNS["🌐 Azure DNS\n(smartlead.app)"]
+    DNS --> FrontDoor["🛡️ Azure Front Door\n(WAF, TLS termination)"]
+
+    %% Network
+    subgraph VNet["🌐 VNet: 10.0.0.0/16 (eastus2)"]
+        direction TB
+
+        subgraph IngressSubnet["📥 Ingress Subnet\n10.0.0.0/24"]
+            FrontDoor -.->|Private Link| AppGW["🔀 Application Gateway\n(optional, Day 13)"]
+        end
+
+        subgraph AppSubnet["📦 App Subnet\n10.0.1.0/24 (delegated)"]
+            ContainerAppsEnv["☁️ Container Apps Environment"]
+            ContainerAppsEnv --> SmartLeadApp["🚀 SmartLead App\n(Container Apps)"]
+        end
+
+        subgraph DataSubnet["🗄️ Data Subnet\n10.0.2.0/24"]
+            PG["🐘 PostgreSQL Flexible Server\n(Private Endpoint)"]
+            Redis["🔴 Azure Cache for Redis\n(Private Endpoint)"]
+        end
+
+        subgraph EndpointsSubnet["🔌 Endpoints Subnet\n10.0.3.0/24"]
+            PGPrivate["🔒 PostgreSQL Private Endpoint"]
+            RedisPrivate["🔒 Redis Private Endpoint"]
+            KVPrivate["🔒 Key Vault Private Endpoint"]
+            ACRPrivate["🔒 ACR Private Endpoint"]
+        end
+    end
+
+    %% Connections
+    FrontDoor -->|HTTPS| ContainerAppsEnv
+    SmartLeadApp -->|Managed Identity| KV["🔐 Azure Key Vault"]
+    SmartLeadApp -->|Managed Identity| ACR["📦 Azure Container Registry"]
+    SmartLeadApp -->|Private Endpoint| PG
+    SmartLeadApp -->|Private Endpoint| Redis
+
+    %% Platform Services (outside VNet, accessed via Private Endpoints)
+    KV -.->|Private Endpoint| EndpointsSubnet
+    ACR -.->|Private Endpoint| EndpointsSubnet
+
+    %% CI/CD
+    GitHub["🐙 GitHub Actions\n(OIDC Federation)"] -->|Deploy| ContainerAppsEnv
+    GitHub -->|Build & Push| ACR
+
+    %% Monitoring
+    SmartLeadApp -->|Metrics/Logs| Monitor["📊 Azure Monitor\n(Log Analytics)"]
+
+    %% Styling
+    classDef external fill:#e1f5fe,stroke:#01579b;
+    classDef network fill:#f3e5f5,stroke:#4a148c;
+    classDef app fill:#e8f5e9,stroke:#1b5e20;
+    classDef data fill:#fff3e0,stroke:#e65100;
+    classDef platform fill:#fce4ec,stroke:#880e4f;
+    classDef cicd fill:#ede7f6,stroke:#311b92;
+    classDef monitor fill:#f1f8e9,stroke:#33691e;
+
+    class User,DNS,FrontDoor external;
+    class VNet,IngressSubnet,AppSubnet,DataSubnet,EndpointsSubnet network;
+    class ContainerAppsEnv,SmartLeadApp app;
+    class PG,Redis data;
+    class KV,ACR platform;
+    class GitHub cicd;
+    class Monitor monitor;

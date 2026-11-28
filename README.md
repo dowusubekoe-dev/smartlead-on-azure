@@ -10,6 +10,82 @@ for the program, including this week, is in
 
 SmartLead's real data stays local. Azure gets seed and test data only.
 
+## Architecture
+
+This is the target I am building to in Week 2. The diagram source is
+[docs/architecture.mmd](docs/architecture.mmd) (Mermaid), and
+[docs/architecture.json](docs/architecture.json) is the same diagram
+converted for Diagram Studio. The design document and the ADRs live
+in docs/ alongside them.
+
+```mermaid
+graph TD
+    %% External
+    User["👤 User<br/>(Browser / API Client)"] --> DNS["🌐 Azure DNS<br/>(smartlead.app)"]
+    DNS --> FrontDoor["🛡️ Azure Front Door<br/>(WAF, TLS termination)"]
+
+    %% Network
+    subgraph VNet["🌐 VNet: 10.0.0.0/16 (eastus2)"]
+        direction TB
+
+        subgraph IngressSubnet["📥 Ingress Subnet<br/>10.0.0.0/24"]
+            FrontDoor -.->|Private Link| AppGW["🔀 Application Gateway<br/>(optional, Day 13)"]
+        end
+
+        subgraph AppSubnet["📦 App Subnet<br/>10.0.1.0/24 (delegated)"]
+            ContainerAppsEnv["☁️ Container Apps Environment"]
+            ContainerAppsEnv --> SmartLeadApp["🚀 SmartLead App<br/>(Container Apps)"]
+        end
+
+        subgraph DataSubnet["🗄️ Data Subnet<br/>10.0.2.0/24"]
+            PG["🐘 PostgreSQL Flexible Server<br/>(Private Endpoint)"]
+            Redis["🔴 Azure Cache for Redis<br/>(Private Endpoint)"]
+        end
+
+        subgraph EndpointsSubnet["🔌 Endpoints Subnet<br/>10.0.3.0/24"]
+            PGPrivate["🔒 PostgreSQL Private Endpoint"]
+            RedisPrivate["🔒 Redis Private Endpoint"]
+            KVPrivate["🔒 Key Vault Private Endpoint"]
+            ACRPrivate["🔒 ACR Private Endpoint"]
+        end
+    end
+
+    %% Connections
+    FrontDoor -->|HTTPS| ContainerAppsEnv
+    SmartLeadApp -->|Managed Identity| KV["🔐 Azure Key Vault"]
+    SmartLeadApp -->|Managed Identity| ACR["📦 Azure Container Registry"]
+    SmartLeadApp -->|Private Endpoint| PG
+    SmartLeadApp -->|Private Endpoint| Redis
+
+    %% Platform Services (outside VNet, accessed via Private Endpoints)
+    KV -.->|Private Endpoint| EndpointsSubnet
+    ACR -.->|Private Endpoint| EndpointsSubnet
+
+    %% CI/CD
+    GitHub["🐙 GitHub Actions<br/>(OIDC Federation)"] -->|Deploy| ContainerAppsEnv
+    GitHub -->|Build & Push| ACR
+
+    %% Monitoring
+    SmartLeadApp -->|Metrics/Logs| Monitor["📊 Azure Monitor<br/>(Log Analytics)"]
+
+    %% Styling
+    classDef external fill:#e1f5fe,stroke:#01579b;
+    classDef network fill:#f3e5f5,stroke:#4a148c;
+    classDef app fill:#e8f5e9,stroke:#1b5e20;
+    classDef data fill:#fff3e0,stroke:#e65100;
+    classDef platform fill:#fce4ec,stroke:#880e4f;
+    classDef cicd fill:#ede7f6,stroke:#311b92;
+    classDef monitor fill:#f1f8e9,stroke:#33691e;
+
+    class User,DNS,FrontDoor external;
+    class VNet,IngressSubnet,AppSubnet,DataSubnet,EndpointsSubnet network;
+    class ContainerAppsEnv,SmartLeadApp app;
+    class PG,Redis data;
+    class KV,ACR platform;
+    class GitHub cicd;
+    class Monitor monitor;
+```
+
 ## Where the week stands
 
 - **Day 8 (complete 2026-11-27, except my drill recording):**
@@ -44,3 +120,5 @@ SmartLead's real data stays local. Azure gets seed and test data only.
 - `screenshots.md` — the console evidence list per day; captures land
   in `screenshots/`.
 - `drill-script-day8.md` — the Day 8 spoken drill, word for word.
+- `docs/` — the target architecture: the design document, the
+  ADRs, and the diagram as Mermaid source and Diagram Studio JSON.
