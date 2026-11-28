@@ -17,7 +17,8 @@
       "rounded": true,
       "shadow": true,
       "gradient": false,
-      "hidden": false
+      "hidden": false,
+      "tcolor": "#1c2733"
     },
     {
       "id": "n2",
@@ -36,7 +37,8 @@
       "rounded": true,
       "shadow": true,
       "gradient": false,
-      "hidden": false
+      "hidden": false,
+      "tcolor": "#1c2733"
     },
     {
       "id": "n3",
@@ -55,7 +57,8 @@
       "rounded": true,
       "shadow": true,
       "gradient": false,
-      "hidden": false
+      "hidden": false,
+      "tcolor": "#1c2733"
     },
     {
       "id": "n4",
@@ -74,7 +77,8 @@
       "rounded": true,
       "shadow": true,
       "gradient": false,
-      "hidden": false
+      "hidden": false,
+      "tcolor": "#ffffff"
     },
     {
       "id": "n5",
@@ -93,7 +97,8 @@
       "rounded": true,
       "shadow": true,
       "gradient": false,
-      "hidden": false
+      "hidden": false,
+      "tcolor": "#1c2733"
     },
     {
       "id": "n6",
@@ -112,7 +117,8 @@
       "rounded": true,
       "shadow": true,
       "gradient": false,
-      "hidden": false
+      "hidden": false,
+      "tcolor": "#1c2733"
     },
     {
       "id": "n7",
@@ -131,7 +137,8 @@
       "rounded": true,
       "shadow": true,
       "gradient": false,
-      "hidden": false
+      "hidden": false,
+      "tcolor": "#1c2733"
     },
     {
       "id": "n8",
@@ -150,7 +157,8 @@
       "rounded": true,
       "shadow": true,
       "gradient": false,
-      "hidden": false
+      "hidden": false,
+      "tcolor": "#1c2733"
     },
     {
       "id": "n9",
@@ -169,7 +177,8 @@
       "rounded": true,
       "shadow": true,
       "gradient": false,
-      "hidden": false
+      "hidden": false,
+      "tcolor": "#ffffff"
     },
     {
       "id": "n10",
@@ -188,7 +197,8 @@
       "rounded": true,
       "shadow": true,
       "gradient": false,
-      "hidden": false
+      "hidden": false,
+      "tcolor": "#ffffff"
     },
     {
       "id": "n11",
@@ -207,7 +217,8 @@
       "rounded": true,
       "shadow": true,
       "gradient": false,
-      "hidden": false
+      "hidden": false,
+      "tcolor": "#ffffff"
     },
     {
       "id": "n12",
@@ -226,7 +237,8 @@
       "rounded": true,
       "shadow": true,
       "gradient": false,
-      "hidden": false
+      "hidden": false,
+      "tcolor": "#ffffff"
     },
     {
       "id": "n13",
@@ -245,7 +257,8 @@
       "rounded": true,
       "shadow": true,
       "gradient": false,
-      "hidden": false
+      "hidden": false,
+      "tcolor": "#1c2733"
     },
     {
       "id": "n14",
@@ -264,7 +277,8 @@
       "rounded": true,
       "shadow": true,
       "gradient": false,
-      "hidden": false
+      "hidden": false,
+      "tcolor": "#1c2733"
     },
     {
       "id": "n15",
@@ -283,7 +297,8 @@
       "rounded": true,
       "shadow": true,
       "gradient": false,
-      "hidden": false
+      "hidden": false,
+      "tcolor": "#1c2733"
     },
     {
       "id": "n16",
@@ -302,7 +317,8 @@
       "rounded": true,
       "shadow": true,
       "gradient": false,
-      "hidden": false
+      "hidden": false,
+      "tcolor": "#1c2733"
     },
     {
       "id": "n17",
@@ -321,7 +337,8 @@
       "rounded": true,
       "shadow": true,
       "gradient": false,
-      "hidden": false
+      "hidden": false,
+      "tcolor": "#1c2733"
     }
   ],
   "edges": [
