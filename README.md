@@ -25,32 +25,31 @@ graph TD
     DNS --> FrontDoor["🛡️ Azure Front Door<br/>(WAF, TLS termination)"]
 
     %% Network
-    subgraph VNet["🌐 VNet: 10.0.0.0/16 (eastus2)"]
+    subgraph VNet["🌐 VNet: 10.30.0.0/16 (eastus2)"]
         direction TB
 
-        subgraph IngressSubnet["📥 Ingress Subnet<br/>10.0.0.0/24"]
-            FrontDoor -.->|Private Link| AppGW["🔀 Application Gateway<br/>(optional, Day 13)"]
-        end
-
-        subgraph AppSubnet["📦 App Subnet<br/>10.0.1.0/24 (delegated)"]
+        subgraph InfraSubnet["📦 Infra Subnet<br/>10.30.0.0/23 (delegated)"]
             ContainerAppsEnv["☁️ Container Apps Environment"]
             ContainerAppsEnv --> SmartLeadApp["🚀 SmartLead App<br/>(Container Apps)"]
         end
 
-        subgraph DataSubnet["🗄️ Data Subnet<br/>10.0.2.0/24"]
+        subgraph DataSubnet["🗄️ Data Subnet<br/>10.30.8.0/24"]
             PG["🐘 PostgreSQL Flexible Server<br/>(Private Endpoint)"]
             Redis["🔴 Azure Cache for Redis<br/>(Private Endpoint)"]
         end
 
-        subgraph EndpointsSubnet["🔌 Endpoints Subnet<br/>10.0.3.0/24"]
+        subgraph EndpointsSubnet["🔌 Endpoints Subnet<br/>10.30.4.0/24"]
             PGPrivate["🔒 PostgreSQL Private Endpoint"]
             RedisPrivate["🔒 Redis Private Endpoint"]
             KVPrivate["🔒 Key Vault Private Endpoint"]
             ACRPrivate["🔒 ACR Private Endpoint"]
         end
+
+        AppGW["🔀 Application Gateway<br/>(optional, Day 13)"]
     end
 
     %% Connections
+    FrontDoor -.->|Private Link| AppGW
     FrontDoor -->|HTTPS| ContainerAppsEnv
     SmartLeadApp -->|Managed Identity| KV["🔐 Azure Key Vault"]
     SmartLeadApp -->|Managed Identity| ACR["📦 Azure Container Registry"]
@@ -78,7 +77,7 @@ graph TD
     classDef monitor fill:#f1f8e9,stroke:#33691e;
 
     class User,DNS,FrontDoor external;
-    class VNet,IngressSubnet,AppSubnet,DataSubnet,EndpointsSubnet network;
+    class VNet,InfraSubnet,DataSubnet,EndpointsSubnet network;
     class ContainerAppsEnv,SmartLeadApp app;
     class PG,Redis data;
     class KV,ACR platform;

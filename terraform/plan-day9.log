@@ -1,0 +1,15 @@
+azurerm_resource_group.main: Refreshing state... [id=/subscriptions/c6172d8a-a519-4c63-8386-9acbb8979c82/resourceGroups/rg-smartlead]
+azurerm_virtual_network.main: Refreshing state... [id=/subscriptions/c6172d8a-a519-4c63-8386-9acbb8979c82/resourceGroups/rg-smartlead/providers/Microsoft.Network/virtualNetworks/vnet-smartlead]
+azurerm_network_security_group.infra: Refreshing state... [id=/subscriptions/c6172d8a-a519-4c63-8386-9acbb8979c82/resourceGroups/rg-smartlead/providers/Microsoft.Network/networkSecurityGroups/nsg-infra]
+azurerm_network_security_group.endpoints: Refreshing state... [id=/subscriptions/c6172d8a-a519-4c63-8386-9acbb8979c82/resourceGroups/rg-smartlead/providers/Microsoft.Network/networkSecurityGroups/nsg-endpoints]
+azurerm_private_dns_zone.postgres: Refreshing state... [id=/subscriptions/c6172d8a-a519-4c63-8386-9acbb8979c82/resourceGroups/rg-smartlead/providers/Microsoft.Network/privateDnsZones/privatelink.postgres.database.azure.com]
+azurerm_subnet.endpoints: Refreshing state... [id=/subscriptions/c6172d8a-a519-4c63-8386-9acbb8979c82/resourceGroups/rg-smartlead/providers/Microsoft.Network/virtualNetworks/vnet-smartlead/subnets/snet-endpoints]
+azurerm_subnet.infra: Refreshing state... [id=/subscriptions/c6172d8a-a519-4c63-8386-9acbb8979c82/resourceGroups/rg-smartlead/providers/Microsoft.Network/virtualNetworks/vnet-smartlead/subnets/snet-infra]
+azurerm_subnet_network_security_group_association.infra: Refreshing state... [id=/subscriptions/c6172d8a-a519-4c63-8386-9acbb8979c82/resourceGroups/rg-smartlead/providers/Microsoft.Network/virtualNetworks/vnet-smartlead/subnets/snet-infra]
+azurerm_subnet_network_security_group_association.endpoints: Refreshing state... [id=/subscriptions/c6172d8a-a519-4c63-8386-9acbb8979c82/resourceGroups/rg-smartlead/providers/Microsoft.Network/virtualNetworks/vnet-smartlead/subnets/snet-endpoints]
+azurerm_private_dns_zone_virtual_network_link.postgres: Refreshing state... [id=/subscriptions/c6172d8a-a519-4c63-8386-9acbb8979c82/resourceGroups/rg-smartlead/providers/Microsoft.Network/privateDnsZones/privatelink.postgres.database.azure.com/virtualNetworkLinks/link-vnet-smartlead]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
