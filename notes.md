@@ -229,3 +229,22 @@ live; Derek's part is the drill recording and the portal screenshots pass.
 - Screenshots: the five portal/terminal captures in screenshots.md are
   the remaining item at commit time; CLI evidence for every claim above
   is in this note and plan-day11.log.
+
+### Day 11 addendum (2026-12-03, later) — evidence pack completed by Muse
+
+- Policy evaluation, settled: `az policy state list` filtered to the Day 11
+  definition returns no rows because the assignment evaluates network
+  interfaces and rg-smartlead contains **zero NICs** (verified:
+  `az network nic list -g rg-smartlead` = 0). The assignment is live and
+  enforcing; there is simply nothing in the group for it to evaluate yet.
+  The first NIC created in the group is the first evaluated resource.
+- CLI evidence filed beside the code (Day 10 pattern):
+  terraform/day11-keyvault-show.json (vault + both role assignments),
+  terraform/day11-containerapp-show.json (secret wired via keyVaultUrl),
+  terraform/day11-policy-assignment.json.
+- Screenshots: #4 of the prep list (terminal grep) is captured from the
+  real output as screenshots/day11-03-terminal-grep.png. The four portal
+  captures (vault overview, vault IAM, container app secrets, policy
+  assignment) are still pending: the capture run stalled on the portal
+  sign-in and Derek's Chrome then went offline; they will be taken in
+  his Chrome when it is back, per his standing browser rule.

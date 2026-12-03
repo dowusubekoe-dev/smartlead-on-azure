@@ -1,0 +1,27 @@
+{
+  "definitionVersion": "1.*.*",
+  "description": "Day 11 guardrail: no network interface in rg-smartlead may be created with a public IP address.",
+  "displayName": "Deny public IPs on network interfaces (rg-smartlead)",
+  "enforcementMode": "Default",
+  "id": "/subscriptions/c6172d8a-a519-4c63-8386-9acbb8979c82/resourceGroups/rg-smartlead/providers/Microsoft.Authorization/policyAssignments/deny-public-ip-on-nic",
+  "instanceId": "007b97e6-b192-4943-abaa-5dd2f8c4aba5",
+  "metadata": {
+    "createdBy": "4e638579-7af3-4436-9004-ccda21903b24",
+    "createdOn": "2026-12-03T10:32:57.3686174Z",
+    "updatedBy": null,
+    "updatedOn": null
+  },
+  "name": "deny-public-ip-on-nic",
+  "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/83a86a26-fd1f-447c-b59d-e51f44264114",
+  "resourceGroup": "rg-smartlead",
+  "scope": "/subscriptions/c6172d8a-a519-4c63-8386-9acbb8979c82/resourceGroups/rg-smartlead",
+  "systemData": {
+    "createdAt": "2026-12-03T10:32:57.3366397Z",
+    "createdBy": "dowusubekoe@outlook.com",
+    "createdByType": "User",
+    "lastModifiedAt": "2026-12-03T10:32:57.3366397Z",
+    "lastModifiedBy": "dowusubekoe@outlook.com",
+    "lastModifiedByType": "User"
+  },
+  "type": "Microsoft.Authorization/policyAssignments"
+}

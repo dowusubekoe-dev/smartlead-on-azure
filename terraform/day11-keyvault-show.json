@@ -1,0 +1,76 @@
+{
+  "keyVault": {
+    "id": "/subscriptions/c6172d8a-a519-4c63-8386-9acbb8979c82/resourceGroups/rg-smartlead/providers/Microsoft.KeyVault/vaults/kv-derek-smartlead",
+    "location": "eastus2",
+    "name": "kv-derek-smartlead",
+    "properties": {
+      "accessPolicies": [],
+      "createMode": null,
+      "enablePurgeProtection": null,
+      "enableRbacAuthorization": true,
+      "enableSoftDelete": true,
+      "enabledForDeployment": false,
+      "enabledForDiskEncryption": false,
+      "enabledForTemplateDeployment": false,
+      "hsmPoolResourceId": null,
+      "networkAcls": null,
+      "privateEndpointConnections": null,
+      "provisioningState": "Succeeded",
+      "publicNetworkAccess": "Enabled",
+      "sku": {
+        "family": "A",
+        "name": "standard"
+      },
+      "softDeleteRetentionInDays": null,
+      "tenantId": "e50f3576-4f88-4b7a-b9c3-f6f3418d80a9",
+      "vaultUri": "https://kv-derek-smartlead.vault.azure.net/"
+    },
+    "resourceGroup": "rg-smartlead",
+    "systemData": {
+      "createdAt": "2026-12-03T10:26:24.885000+00:00",
+      "createdBy": "dowusubekoe@outlook.com",
+      "createdByType": "User",
+      "lastModifiedAt": "2026-12-03T10:26:24.885000+00:00",
+      "lastModifiedBy": "dowusubekoe@outlook.com",
+      "lastModifiedByType": "User"
+    },
+    "tags": {},
+    "type": "Microsoft.KeyVault/vaults"
+  },
+  "roleAssignments": [
+    {
+      "createdBy": "4e638579-7af3-4436-9004-ccda21903b24",
+      "createdOn": "2026-12-03T10:29:07.034937+00:00",
+      "description": "",
+      "id": "/subscriptions/c6172d8a-a519-4c63-8386-9acbb8979c82/resourceGroups/rg-smartlead/providers/Microsoft.KeyVault/vaults/kv-derek-smartlead/providers/Microsoft.Authorization/roleAssignments/6430b074-0eaa-6294-5d90-c7b1ece8b0ad",
+      "name": "6430b074-0eaa-6294-5d90-c7b1ece8b0ad",
+      "principalId": "fee45394-cf3a-46c5-8ec4-665ebf76059d",
+      "principalName": "16d2c5c7-298f-4e9b-bb13-b615dd52015b",
+      "principalType": "ServicePrincipal",
+      "resourceGroup": "rg-smartlead",
+      "roleDefinitionId": "/subscriptions/c6172d8a-a519-4c63-8386-9acbb8979c82/providers/Microsoft.Authorization/roleDefinitions/4633458b-17de-408a-b874-0445c86b69e6",
+      "roleDefinitionName": "Key Vault Secrets User",
+      "scope": "/subscriptions/c6172d8a-a519-4c63-8386-9acbb8979c82/resourceGroups/rg-smartlead/providers/Microsoft.KeyVault/vaults/kv-derek-smartlead",
+      "type": "Microsoft.Authorization/roleAssignments",
+      "updatedBy": "4e638579-7af3-4436-9004-ccda21903b24",
+      "updatedOn": "2026-12-03T10:29:07.034937+00:00"
+    },
+    {
+      "createdBy": "4e638579-7af3-4436-9004-ccda21903b24",
+      "createdOn": "2026-12-03T10:29:07.389562+00:00",
+      "description": "",
+      "id": "/subscriptions/c6172d8a-a519-4c63-8386-9acbb8979c82/resourceGroups/rg-smartlead/providers/Microsoft.KeyVault/vaults/kv-derek-smartlead/providers/Microsoft.Authorization/roleAssignments/d22302e9-c677-4b0e-627a-249d9c199a17",
+      "name": "d22302e9-c677-4b0e-627a-249d9c199a17",
+      "principalId": "4e638579-7af3-4436-9004-ccda21903b24",
+      "principalName": "dor_1978_live.com#EXT#@dor1978live.onmicrosoft.com",
+      "principalType": "User",
+      "resourceGroup": "rg-smartlead",
+      "roleDefinitionId": "/subscriptions/c6172d8a-a519-4c63-8386-9acbb8979c82/providers/Microsoft.Authorization/roleDefinitions/b86a8fe4-44ce-4948-aee5-eccb2c155cd7",
+      "roleDefinitionName": "Key Vault Secrets Officer",
+      "scope": "/subscriptions/c6172d8a-a519-4c63-8386-9acbb8979c82/resourceGroups/rg-smartlead/providers/Microsoft.KeyVault/vaults/kv-derek-smartlead",
+      "type": "Microsoft.Authorization/roleAssignments",
+      "updatedBy": "4e638579-7af3-4436-9004-ccda21903b24",
+      "updatedOn": "2026-12-03T10:29:07.389562+00:00"
+    }
+  ]
+}
