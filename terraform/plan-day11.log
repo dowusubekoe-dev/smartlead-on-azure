@@ -1,0 +1,27 @@
+azurerm_resource_group.main: Refreshing state... [id=/subscriptions/c6172d8a-a519-4c63-8386-9acbb8979c82/resourceGroups/rg-smartlead]
+data.azurerm_client_config.current: Reading...
+data.azurerm_client_config.current: Read complete after 0s [id=Y2xpZW50Q29uZmlncy9jbGllbnRJZD0wNGIwNzc5NS04ZGRiLTQ2MWEtYmJlZS0wMmY5ZTFiZjdiNDY7b2JqZWN0SWQ9NGU2Mzg1NzktN2FmMy00NDM2LTkwMDQtY2NkYTIxOTAzYjI0O3N1YnNjcmlwdGlvbklkPWM2MTcyZDhhLWE1MTktNGM2My04Mzg2LTlhY2JiODk3OWM4Mjt0ZW5hbnRJZD1lNTBmMzU3Ni00Zjg4LTRiN2EtYjljMy1mNmYzNDE4ZDgwYTk=]
+data.azurerm_container_registry.main: Reading...
+azurerm_user_assigned_identity.smartlead: Refreshing state... [id=/subscriptions/c6172d8a-a519-4c63-8386-9acbb8979c82/resourceGroups/rg-smartlead/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-smartlead]
+azurerm_resource_group_policy_assignment.no_public_ip_nic: Refreshing state... [id=/subscriptions/c6172d8a-a519-4c63-8386-9acbb8979c82/resourceGroups/rg-smartlead/providers/Microsoft.Authorization/policyAssignments/deny-public-ip-on-nic]
+azurerm_network_security_group.endpoints: Refreshing state... [id=/subscriptions/c6172d8a-a519-4c63-8386-9acbb8979c82/resourceGroups/rg-smartlead/providers/Microsoft.Network/networkSecurityGroups/nsg-endpoints]
+azurerm_virtual_network.main: Refreshing state... [id=/subscriptions/c6172d8a-a519-4c63-8386-9acbb8979c82/resourceGroups/rg-smartlead/providers/Microsoft.Network/virtualNetworks/vnet-smartlead]
+azurerm_network_security_group.infra: Refreshing state... [id=/subscriptions/c6172d8a-a519-4c63-8386-9acbb8979c82/resourceGroups/rg-smartlead/providers/Microsoft.Network/networkSecurityGroups/nsg-infra]
+azurerm_key_vault.main: Refreshing state... [id=/subscriptions/c6172d8a-a519-4c63-8386-9acbb8979c82/resourceGroups/rg-smartlead/providers/Microsoft.KeyVault/vaults/kv-derek-smartlead]
+azurerm_private_dns_zone.postgres: Refreshing state... [id=/subscriptions/c6172d8a-a519-4c63-8386-9acbb8979c82/resourceGroups/rg-smartlead/providers/Microsoft.Network/privateDnsZones/privatelink.postgres.database.azure.com]
+data.azurerm_container_registry.main: Read complete after 1s [id=/subscriptions/c6172d8a-a519-4c63-8386-9acbb8979c82/resourceGroups/rg-smartlead/providers/Microsoft.ContainerRegistry/registries/acrdereksmartlead]
+azurerm_subnet.infra: Refreshing state... [id=/subscriptions/c6172d8a-a519-4c63-8386-9acbb8979c82/resourceGroups/rg-smartlead/providers/Microsoft.Network/virtualNetworks/vnet-smartlead/subnets/snet-infra]
+azurerm_subnet.endpoints: Refreshing state... [id=/subscriptions/c6172d8a-a519-4c63-8386-9acbb8979c82/resourceGroups/rg-smartlead/providers/Microsoft.Network/virtualNetworks/vnet-smartlead/subnets/snet-endpoints]
+azurerm_role_assignment.acr_pull: Refreshing state... [id=/subscriptions/c6172d8a-a519-4c63-8386-9acbb8979c82/resourceGroups/rg-smartlead/providers/Microsoft.ContainerRegistry/registries/acrdereksmartlead/providers/Microsoft.Authorization/roleAssignments/04ebb5ae-99e7-02b0-a5fd-1275db7843be]
+azurerm_subnet_network_security_group_association.infra: Refreshing state... [id=/subscriptions/c6172d8a-a519-4c63-8386-9acbb8979c82/resourceGroups/rg-smartlead/providers/Microsoft.Network/virtualNetworks/vnet-smartlead/subnets/snet-infra]
+azurerm_container_app_environment.main: Refreshing state... [id=/subscriptions/c6172d8a-a519-4c63-8386-9acbb8979c82/resourceGroups/rg-smartlead/providers/Microsoft.App/managedEnvironments/cae-smartlead]
+azurerm_subnet_network_security_group_association.endpoints: Refreshing state... [id=/subscriptions/c6172d8a-a519-4c63-8386-9acbb8979c82/resourceGroups/rg-smartlead/providers/Microsoft.Network/virtualNetworks/vnet-smartlead/subnets/snet-endpoints]
+azurerm_private_dns_zone_virtual_network_link.postgres: Refreshing state... [id=/subscriptions/c6172d8a-a519-4c63-8386-9acbb8979c82/resourceGroups/rg-smartlead/providers/Microsoft.Network/privateDnsZones/privatelink.postgres.database.azure.com/virtualNetworkLinks/link-vnet-smartlead]
+azurerm_container_app.smartlead: Refreshing state... [id=/subscriptions/c6172d8a-a519-4c63-8386-9acbb8979c82/resourceGroups/rg-smartlead/providers/Microsoft.App/containerApps/ca-smartlead]
+azurerm_role_assignment.operator_kv: Refreshing state... [id=/subscriptions/c6172d8a-a519-4c63-8386-9acbb8979c82/resourceGroups/rg-smartlead/providers/Microsoft.KeyVault/vaults/kv-derek-smartlead/providers/Microsoft.Authorization/roleAssignments/d22302e9-c677-4b0e-627a-249d9c199a17]
+azurerm_role_assignment.app_kv: Refreshing state... [id=/subscriptions/c6172d8a-a519-4c63-8386-9acbb8979c82/resourceGroups/rg-smartlead/providers/Microsoft.KeyVault/vaults/kv-derek-smartlead/providers/Microsoft.Authorization/roleAssignments/6430b074-0eaa-6294-5d90-c7b1ece8b0ad]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.

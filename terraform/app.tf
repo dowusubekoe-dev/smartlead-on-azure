@@ -36,6 +36,15 @@ resource "azurerm_container_app" "smartlead" {
     server   = "acrdereksmartlead.azurecr.io"
     identity = azurerm_user_assigned_identity.smartlead.id
   }
+  # Day 11: the one system secret (n8n webhook header secret) is pulled
+  # from Key Vault by the app's user-assigned identity at revision start.
+  # Versionless secret ID: rotations in the vault need no Terraform change.
+  # The value itself was placed with the CLI and never enters state.
+  secret {
+    name                = "webhook-secret"
+    key_vault_secret_id = "https://kv-derek-smartlead.vault.azure.net/secrets/n8n-webhook-secret"
+    identity            = azurerm_user_assigned_identity.smartlead.id
+  }
   template {
     min_replicas = 1
     max_replicas = 3 # revisited on Day 13 after load data
@@ -44,6 +53,10 @@ resource "azurerm_container_app" "smartlead" {
       image  = "acrdereksmartlead.azurecr.io/smartlead:latest"
       cpu    = 0.5
       memory = "1Gi"
+      env {
+        name        = "WEBHOOK_SECRET"
+        secret_name = "webhook-secret"
+      }
     }
   }
   ingress {

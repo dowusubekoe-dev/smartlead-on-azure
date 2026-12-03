@@ -100,8 +100,11 @@ graph TD
   Private DNS groundwork for PostgreSQL.
 - **Day 10 (planned):** SmartLead running on Container Apps, image in
   Azure Container Registry, pulled by managed identity.
-- **Day 11 (planned):** secrets in Key Vault, read by the app's
-  managed identity, plus one Azure Policy assignment shown evaluating.
+- **Day 11 (done, 2026-12-03):** secrets in Key Vault (kv-derek-smartlead,
+  RBAC on), read by the app's user-assigned identity (Key Vault Secrets
+  User), plus one Azure Policy assignment (built-in "Network interfaces
+  should not have public IPs", Deny) on rg-smartlead. See notes.md Day 11
+  and docs/secrets-handling.md.
 - **Day 12 (planned):** PostgreSQL Flexible Server and Redis replace
   the local SQLite data layer, with deliberate connection pool
   settings and a cache-aside read path.
