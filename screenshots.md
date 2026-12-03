@@ -99,3 +99,26 @@ stay readable.
    "No changes. Your infrastructure matches the configuration."
    The full az containerapp show output is saved beside it as
    terraform/day10-containerapp-show.json.
+
+## Day 11 (2026-12-03) — identity and secrets
+
+1. Key Vault overview (portal) — PENDING. The capture run stalled on the
+   Azure portal sign-in and Derek's Chrome went offline; to be taken in
+   his Chrome when it is back. CLI equivalent filed as
+   terraform/day11-keyvault-show.json (vault kv-derek-smartlead, Standard,
+   RBAC on, plus both role assignments).
+2. Key Vault access (portal) — PENDING, same reason. The role assignments
+   are in the same JSON: Key Vault Secrets User for id-smartlead,
+   Key Vault Secrets Officer for the operator.
+3. Container app secrets configuration (portal) — PENDING, same reason.
+   CLI equivalent filed as terraform/day11-containerapp-show.json:
+   secret webhook-secret with its keyVaultUrl and the id-smartlead
+   identity, env WEBHOOK_SECRET bound by secretRef, no plain values.
+4. day11-03-terminal-grep.png — the repo grep for password/secret in both
+   repos, rendered from the real output: identifiers and config only, no
+   secret values.
+5. Azure Policy assignment (portal) — PENDING, same reason. CLI
+   equivalent filed as terraform/day11-policy-assignment.json
+   (deny-public-ip-on-nic on rg-smartlead, built-in 83a86a26, Deny,
+   enforcement on). Compliance rows: none, because the group holds zero
+   network interfaces for the policy to evaluate (verified by CLI).
