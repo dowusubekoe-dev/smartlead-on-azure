@@ -1,7 +1,7 @@
 # Day 11 — what I did, step by step
 
 Built by Muse on 2026-12-03 at Derek's direction. Every step below was
-verified live as it ran. Repo: smartlead-on-azure, commit 5f426d1.
+verified live as it ran. Repo: smartlead-on-azure, commit d3ab698 (rewritten from 5f426d1 in the 2026-12-04 history scrub).
 
 ## Step 0 — State check before touching anything
 
@@ -122,7 +122,7 @@ verified live as it ran. Repo: smartlead-on-azure, commit 5f426d1.
     the vault, who can read what, how rotation works), updated the
     README Day 11 line from planned to done, and filed
     drill-script-day11.md locally (drill scripts are not published).
-24. Committed, scoped to Day 11 files only: **5f426d1**.
+24. Committed, scoped to Day 11 files only: **d3ab698** (rewritten from 5f426d1 in the 2026-12-04 history scrub).
 
 ## Still yours / still open
 
