@@ -121,12 +121,12 @@ verified live as it ran. Repo: smartlead-on-azure, commit 5f426d1.
     the design-vs-built deltas), docs/secrets-handling.md (what is in
     the vault, who can read what, how rotation works), updated the
     README Day 11 line from planned to done, and filed
-    drill-script-day11.md in the repo.
+    drill-script-day11.md locally (drill scripts are not published).
 24. Committed, scoped to Day 11 files only: **5f426d1**.
 
 ## Still yours / still open
 
-- The drill recording (drill-script-day11.md is in the repo). One line
+- The drill recording (drill-script-day11.md is filed locally). One line
   of the drill says "the secrets were deleted from local config": the
   accurate version is Step 18 above, so adjust when you record if you
   keep the .txt file.

@@ -17,3 +17,6 @@ terraform.rc
 
 # Local MCP prompt library (Derek's, never committed)
 MCP-PROMPTS.md
+
+# Drill scripts (personal, kept local only, never published)
+drill-script-*.md

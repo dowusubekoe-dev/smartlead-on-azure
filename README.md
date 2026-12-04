@@ -121,6 +121,6 @@ graph TD
 - `notes.md` — my working notes per day, facts as verified live.
 - `screenshots.md` — the console evidence list per day; captures land
   in `screenshots/`.
-- `drill-script-day8.md` — the Day 8 spoken drill, word for word.
+- Drill scripts (`drill-script-dayN.md`) — my spoken drills, word for word. Kept locally only; not published in this repo.
 - `docs/` — the target architecture: the design document, the
   ADRs, and the diagram as Mermaid source and Diagram Studio JSON.
