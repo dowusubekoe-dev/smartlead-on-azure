@@ -20,3 +20,7 @@ MCP-PROMPTS.md
 
 # Drill scripts (personal, kept local only, never published)
 drill-script-*.md
+
+# Architecture design docs (Derek decision 2026-12-07: local only, never published)
+docs/architecture.md
+docs/adr/
