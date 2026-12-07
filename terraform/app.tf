@@ -52,6 +52,13 @@ resource "azurerm_container_app" "smartlead" {
     key_vault_secret_id = "https://kv-derek-smartlead.vault.azure.net/secrets/database-url"
     identity            = azurerm_user_assigned_identity.smartlead.id
   }
+
+  # Day 12 Step 5: the Redis connection string, same pattern again.
+  secret {
+    name                = "redis-url"
+    key_vault_secret_id = "https://kv-derek-smartlead.vault.azure.net/secrets/redis-url"
+    identity            = azurerm_user_assigned_identity.smartlead.id
+  }
   template {
     min_replicas = 1
     max_replicas = 3 # revisited on Day 13 after load data
@@ -67,6 +74,10 @@ resource "azurerm_container_app" "smartlead" {
       env {
         name        = "DATABASE_URL"
         secret_name = "database-url"
+      }
+      env {
+        name        = "REDIS_URL"
+        secret_name = "redis-url"
       }
     }
   }

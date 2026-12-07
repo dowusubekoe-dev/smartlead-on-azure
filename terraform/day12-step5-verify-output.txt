@@ -1,0 +1,10 @@
+Day 12 Step 5 cache verification, 2026-12-07
+Self-contained run inside one diagnostic container (diag-step5), exit code 0.
+Sequence: clear key -> GET (miss) -> key check -> POST -> key check -> GET (fresh read).
+
+step 0: cleared, exists = 0
+step 1: GET /leads -> 200 leads: 1
+step 2: after GET, exists = 1 ttl = 60
+step 3: POST /leads -> 201 id: 5aed0f9f-5a68-44a6-a11b-04ce72f4ebb2
+step 4: after POST, exists = 0 (0 means invalidation worked)
+step 5: GET after POST shows the new lead: True

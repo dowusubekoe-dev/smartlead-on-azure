@@ -46,4 +46,12 @@ resource "azurerm_container_app_job" "migrate" {
       }
     }
   }
+
+  # The provider records workload_profile_name = "Consumption" at
+  # creation, but the API reads it back as null on this
+  # Consumption-only environment, so every plan wants to remove it.
+  # Same provider quirk class as the Day 10 environment fix: ignore it.
+  lifecycle {
+    ignore_changes = [workload_profile_name]
+  }
 }
