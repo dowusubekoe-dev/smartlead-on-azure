@@ -45,6 +45,13 @@ resource "azurerm_container_app" "smartlead" {
     key_vault_secret_id = "https://kv-derek-smartlead.vault.azure.net/secrets/n8n-webhook-secret"
     identity            = azurerm_user_assigned_identity.smartlead.id
   }
+
+  # Day 12: the database connection string, same pattern as Day 11.
+  secret {
+    name                = "database-url"
+    key_vault_secret_id = "https://kv-derek-smartlead.vault.azure.net/secrets/database-url"
+    identity            = azurerm_user_assigned_identity.smartlead.id
+  }
   template {
     min_replicas = 1
     max_replicas = 3 # revisited on Day 13 after load data
@@ -56,6 +63,10 @@ resource "azurerm_container_app" "smartlead" {
       env {
         name        = "WEBHOOK_SECRET"
         secret_name = "webhook-secret"
+      }
+      env {
+        name        = "DATABASE_URL"
+        secret_name = "database-url"
       }
     }
   }
@@ -85,3 +96,4 @@ resource "azurerm_user_assigned_identity" "smartlead" {
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
 }
+
