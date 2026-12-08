@@ -1,0 +1,18 @@
+Day 13 addendum verification, 2026-12-08.
+Redis private endpoint in place (pe-redis-smartlead, snet-endpoints),
+cluster publicNetworkAccess: Disabled, app on revision
+ca-smartlead--day13fix (cluster client, image digest aa282b6b).
+
+Private path proof (diagnostic container inside the VNet):
+resolved: redis-smartlead.eastus2.redis.azure.net -> 10.30.4.4
+PING: True
+
+Full Step 5 cache sequence re-run, public access off
+(diagnostic container inside the VNet, snet-diag):
+step 0: cleared, exists = 0
+step 1: GET /leads -> 200 leads: 0
+step 2: after GET, exists = 1 ttl = 60
+step 3: POST /leads -> 201 id: a9465e8e-712d-4d42-b966-ecdec2b6ba73
+step 4: after POST, exists = 0 (0 means invalidation worked)
+step 5: GET after POST shows the new lead: True
+container exit code: 0

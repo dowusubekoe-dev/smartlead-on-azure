@@ -4,3 +4,7 @@
 # (this stack is on 3.x). Command used, 2026-12-04:
 #   az managedredis create -n redis-smartlead -g rg-smartlead -l eastus2 --sku Balanced_B0
 # Import into Terraform belongs with the provider v4 upgrade.
+# Day 13 addendum (2026-12-08): the cluster's private endpoint and
+# its private DNS zone are Terraform-managed in
+# redis-private-endpoint.tf, and the cluster's public network access
+# is Disabled. The app reaches Redis only inside the VNet.
